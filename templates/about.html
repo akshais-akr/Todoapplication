@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* ---- Page Background ---- */
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- About Card ---- */
+.about-container {
+    background: #ffffff;
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 850px;
+    margin: 80px auto;
+    animation: zoomIn 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-container:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.15);
+}
+
+/* ---- Title ---- */
+.about-container h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #0d6efd; /* Bootstrap primary */
+    animation: slideDown 0.8s ease-out;
+}
+
+/* ---- Paragraphs ---- */
+.about-container p {
+    font-size: 1.1rem;
+    color: #495057;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    animation: fadeUp 0.9s ease;
+}
+
+/* ---- Highlighted Text ---- */
+.about-container strong {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* ---- List ---- */
+.about-container ul {
+    list-style: none;
+    padding-left: 0;
+}
+.about-container ul li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    animation: fadeUp 1s ease forwards;
+}
+.about-container ul li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #198754; /* Bootstrap success */
+    font-weight: bold;
+    animation: bounceIn 0.5s ease;
+}
+
+/* ---- Animations ---- */
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeUp {
+    from { transform: translateY(25px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+</style>
+
+<div class="about-container">
+    <h2>About Us</h2>
+    <p>
+        Welcome to <strong>ToDo App</strong> — a modern, minimalist task management tool 
+        designed to help you stay organized and productive.
+    </p>
+    <p>
+        This application is built with <strong>Django</strong> for the backend and 
+        <strong>Bootstrap</strong> for a responsive user interface. Our goal is to 
+        provide a simple yet powerful way to manage your daily tasks with 
+        <strong>authentication, task creation, editing, and deletion</strong>.
+    </p>
+    <p>
+        ✨ Key Features:
+        <ul class="list-unstyled">
+            <li>User authentication (signup, login, logout).</li>
+            <li>Create, edit, and delete tasks with ease.</li>
+            <li>Minimalist, modern interface inspired by Google Keep & Microsoft To Do.</li>
+            <li>Fully responsive design for desktop and mobile devices.</li>
+        </ul>
+    </p>
+    <p>
+        Whether you're a student, professional, or just someone who loves staying organized, 
+        <strong>ToDo App</strong> is here to simplify your workflow.
+    </p>
+</div>
+{% endblock %}

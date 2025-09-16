@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* ---- Page Background ---- */
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f3f4f7, #e9ecf3);
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Register Card ---- */
+.register-container {
+    background: #fff;
+    padding: 50px 45px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    width: 100%;
+    max-width: 500px;
+    margin: 90px auto;
+    border: 1px solid #e0e6ed;
+    animation: fadeIn 0.9s ease-in-out;
+}
+
+/* ---- Title ---- */
+.register-container h2 {
+    text-align: center;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #0a66c2;
+    letter-spacing: -0.5px;
+    animation: slideDown 0.7s ease;
+}
+
+/* ---- Form Fields ---- */
+form p {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+form input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd6e2;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    background: #fdfdfd;
+}
+
+form input:focus {
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 4px rgba(10,102,194,0.15);
+    outline: none;
+}
+
+/* ---- Register Button ---- */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #0a66c2, #004182);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    margin-top: 12px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #004182, #0a66c2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(10,102,194,0.25);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .register-container {
+        padding: 35px 25px;
+        margin: 60px 15px;
+    }
+    .register-container h2 {
+        font-size: 1.6rem;
+    }
+    form input {
+        font-size: 0.9rem;
+        padding: 11px 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-container {
+        padding: 25px 20px;
+        margin: 40px 10px;
+    }
+    .register-container h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-18px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+<div class="register-container">
+  <h2>Register</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn-primary">Register</button>
+  </form>
+</div>
+{% endblock %}

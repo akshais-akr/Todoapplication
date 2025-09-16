@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* ---- Page Background ---- */
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f3f4f7, #e9ecf3);
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Contact Card ---- */
+.contact-container {
+    background: #fff;
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 520px;
+    margin: 90px auto;
+    text-align: center;
+    border: 1px solid #e0e6ed;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* ---- Title ---- */
+.contact-container h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0a66c2;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+    animation: slideDown 0.8s ease;
+}
+
+/* ---- Paragraph ---- */
+.contact-container p {
+    font-size: 1.05rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    animation: slideUp 1.1s ease;
+}
+
+/* ---- Email Highlight ---- */
+.contact-container a {
+    color: #0a66c2;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.contact-container a:hover {
+    color: #004182;
+    transform: scale(1.05);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .contact-container {
+        padding: 35px 25px;
+        margin: 60px 15px;
+    }
+    .contact-container h2 {
+        font-size: 1.6rem;
+    }
+    .contact-container p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-container {
+        padding: 25px 20px;
+        margin: 40px 10px;
+    }
+    .contact-container h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+    from { transform: translateY(-18px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(18px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+<div class="contact-container">
+    <h2>Contact</h2>
+    <p>You can reach us at <a href="mailto:support@todoapp.com">support@todoapp.com</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* ---- Page Background ---- */
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f3f4f7, #e9ecf3);
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Login Card ---- */
+.login-container {
+    background: #fff;
+    padding: 55px 45px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    width: 100%;
+    max-width: 420px;
+    margin: 90px auto; /* keeps navbar unaffected */
+    animation: fadeIn 0.9s ease-in-out;
+    border: 1px solid #e0e6ed;
+}
+
+/* ---- Title ---- */
+.login-container h2 {
+    text-align: center;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #0a66c2;
+    letter-spacing: -0.5px;
+    animation: slideDown 0.7s ease;
+}
+
+/* ---- Django Form Fields ---- */
+form p {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+form input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd6e2;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    background: #fdfdfd;
+}
+
+form input:focus {
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 4px rgba(10,102,194,0.15);
+    outline: none;
+}
+
+/* ---- Login Button ---- */
+.btn-success {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #0a66c2, #004182);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    margin-top: 12px;
+}
+
+.btn-success:hover {
+    background: linear-gradient(90deg, #004182, #0a66c2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(10,102,194,0.25);
+}
+
+/* ---- Divider ---- */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+
+.divider:not(:empty)::before {
+    margin-right: 12px;
+}
+.divider:not(:empty)::after {
+    margin-left: 12px;
+}
+
+/* ---- Alternative Actions ---- */
+.alt-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alt-login button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+    background: #fff;
+}
+
+.alt-login button:hover {
+    background: #f5f7fa;
+    border-color: #0a66c2;
+}
+
+/* ---- Signup Link ---- */
+.login-container p {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.login-container a {
+    color: #0a66c2;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.login-container a:hover {
+    color: #004182;
+    text-decoration: underline;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-18px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+<div class="login-container">
+  <h2>Login</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn-success">Login</button>
+  </form>
+
+  <div class="divider">or</div>
+
+  <div class="alt-login">
+    <button><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" width="18"> Continue with Google</button>
+    <button><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" width="18"> Continue with LinkedIn</button>
+  </div>
+
+  <p>Don't have an account? <a href="{% url 'signup' %}">Signup here</a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* ---- Base Styling ---- */
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f3f4f7, #e9ecf3);
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Container ---- */
+.homepage-container {
+    text-align: center;
+    margin: 12vh auto;
+    padding: 40px 25px;
+    max-width: 900px;
+    animation: fadeIn 1.2s ease-in-out;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    border: 1px solid #e0e6ed;
+}
+
+/* ---- Title ---- */
+.title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #0a66c2;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+    animation: slideDown 1s ease;
+}
+
+/* ---- Subtitle ---- */
+.subtitle {
+    font-size: 1.15rem;
+    color: #555;
+    margin-bottom: 25px;
+    animation: slideUp 1.1s ease;
+}
+
+/* ---- About Paragraph ---- */
+.about-text {
+    max-width: 750px;
+    margin: 0 auto 40px auto;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #444;
+    animation: fadeIn 1.4s ease-in-out;
+}
+.about-text strong {
+    color: #0a66c2;
+}
+
+/* ---- Buttons ---- */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.futuristic-btn {
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+    border: 1px solid transparent;
+    display: inline-block;
+    min-width: 160px;
+    text-align: center;
+}
+
+/* ---- Button Variants ---- */
+.primary {
+    background: linear-gradient(90deg, #0a66c2, #004182);
+    color: #fff;
+    border: none;
+}
+.primary:hover {
+    background: linear-gradient(90deg, #004182, #0a66c2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(10,102,194,0.25);
+}
+
+.success {
+    background: #fff;
+    color: #0a66c2;
+    border: 1px solid #0a66c2;
+}
+.success:hover {
+    background: #e8f3ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(10,102,194,0.15);
+}
+
+.warning {
+    background: #fff;
+    color: #333;
+    border: 1px solid #999;
+}
+.warning:hover {
+    background: #f3f2ef;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .homepage-container {
+        margin: 8vh 15px;
+        padding: 30px 20px;
+    }
+    .title {
+        font-size: 2rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+    .about-text {
+        font-size: 0.95rem;
+    }
+    .btn-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .futuristic-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .homepage-container {
+        padding: 25px 15px;
+    }
+    .title {
+        font-size: 1.7rem;
+    }
+    .subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+<div class="homepage-container">
+    <h1 class="title">Welcome to ToDo App</h1>
+    <p class="subtitle">Manage your tasks effectively with authentication and a simple UI.</p>
+    
+    <p class="about-text">
+        <strong>ToDo App</strong> is your modern productivity companion, built with Django 
+        and a clean, responsive design. With features like user authentication, task creation, 
+        editing, and deletion, it helps you stay focused and organized. Whether you’re a 
+        student, professional, or just someone managing daily routines, this app ensures that 
+        your tasks are always at your fingertips — simple, reliable, and effective.
+    </p>
+
+    <div class="btn-group">
+        {% if user.is_authenticated %}
+            <a href="{% url 'tasklist' %}" class="futuristic-btn primary">View My Tasks</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="futuristic-btn success">Login</a>
+            <a href="{% url 'signup' %}" class="futuristic-btn warning">Signup</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
